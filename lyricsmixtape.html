@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Cardboard of Love</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'rose-blush': '#fde2e4',
+                        'deep-rose': '#833842',
+                        'lavender-mist': '#e0b1cb',
+                        'romantic-pink': '#f783ac',
+                        'chapter-word': '#d23d6a',
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'cursive': ['Great Vibes', 'cursive'],
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        pulseHeart: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.1)' },
+                        },
+                        fadeInText: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        floatHeart: {
+                            '0%': { transform: 'translateY(0) rotate(-45deg) scale(0.6)' },
+                            '100%': { transform: 'translateY(-110vh) rotate(-45deg) scale(1)' },
+                        },
+                        popHeart: {
+                            '0%': { opacity: '0', transform: 'scale(0) rotate(-45deg)' },
+                            '50%': { opacity: '1', transform: 'scale(1.2) rotate(-45deg)' },
+                            '100%': { opacity: '0.8', transform: 'scale(1) rotate(-45deg)' },
+                        }
+                    },
+                    animation: {
+                        fadeInUp: 'fadeInUp 1s ease-out forwards',
+                        pulseHeart: 'pulseHeart 1.5s ease-in-out infinite',
+                        fadeInText: 'fadeInText 1s ease-in forwards',
+                        floatHeart: 'floatHeart linear infinite',
+                        popHeart: 'popHeart 0.5s ease-out forwards',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+
+        body {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            transform: rotate(-45deg);
+            opacity: 0.6;
+            pointer-events: none;
+            animation: floatHeart 10s linear infinite, popHeart 0.5s ease-out forwards;
+            z-index: 0;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: inherit;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -50%;
+            left: 0;
+        }
+
+        .heart::after {
+            top: 0;
+            left: 50%;
+        }
+
+        #surpriseCard {
+            z-index: 10;
+        }
+
+        /* FIXED: Expand/Shrink pink card animation */
+        .expand-lyrics {
+            animation: expandCard 1s ease-in-out forwards;
+        }
+
+        .shrink-lyrics {
+            animation: shrinkCard 1s ease-in-out forwards;
+        }
+.font-hand {
+    font-family: 'Patrick Hand', cursive;
+    font-weight: 400; /* normal weight for readability */
+}
+        @keyframes expandCard {
+    0% {
+        width: 80%;
+        height: 8rem;
+        border-radius: 1rem;
+    }
+
+    100% {
+        width: 90%;
+        height: 20rem; /* or try 22rem for a bigger one */
+        border-radius: 1.5rem;
+    }
+}
+
+
+        @keyframes shrinkCard {
+    0% {
+        transform: scale(1);
+        border-radius: 1.5rem;
+    }
+    100% {
+        transform: scale(0.9);
+        border-radius: 1rem;
+    }
+}
+       .smooth-card {
+    transition: all 0.8s ease-in-out;
+}
+
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+</head>
+
+<body class="font-inter bg-gradient-to-br from-rose-blush via-lavender-mist to-purple-200 min-h-screen flex items-center justify-center p-4">
+
+    <audio id="romanticMusic"></audio>
+
+    <div id="surpriseCard"
+        class="relative .smooth-card bg-white/95 p-6 sm:p-10 shadow-2xl rounded-2xl max-w-xl w-full text-center transition-all duration-1000 ease-in-out transform scale-100 border-4 border-rose-blush min-h-[400px]">
+
+        <!-- Opener -->
+        <div id="openerView" class="space-y-6">
+            <svg class="mx-auto h-16 w-16 text-deep-rose animate-pulseHeart" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                    d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
+                    clip-rule="evenodd" />
+            </svg>
+            <h1 class="text-3xl sm:text-4xl font-bold text-deep-rose font-cursive">A Little Cardboard of Love Awaits...</h1>
+            <p class="text-lg text-gray-600 font-hand">Sometimes I want to say something which words can't describe so here's this..</p>
+            <button onclick="handleSurpriseClick()"
+                class="py-3 px-8 text-white font-semibold rounded-full bg-deep-rose hover:bg-rose-700 transition duration-300 shadow-lg hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-deep-rose focus:ring-opacity-50">
+                Open the Card!
+            </button>
+        </div>
+
+        <!-- Message View -->
+        <div id="messageView" class="hidden text-center space-y-12 pt-8 animate-fadeInUp">
+
+            <!-- Lyrics Display -->
+            <div id="lyricsDisplay"
+                class="flex items-center justify-center mb-10 px-4 py-4 bg-romantic-pink text-white rounded-xl shadow-2xl border-2 border-rose-blush transform mx-auto relative overflow-hidden transition-all duration-700 ease-in-out"
+                style="width: 80%; height: 8rem;">
+                <p class="text-xl sm:text-3xl font-bold italic" id="currentLyric"></p>
+
+            </div>
+
+            <!-- Next Button -->
+            <div id="nextButtonContainer" class="flex justify-center mt-8 hidden animate-popIn">
+                <button onclick="nextSong()" id="nextChapterButton"
+                    class="py-3 px-8 text-white font-semibold rounded-full bg-chapter-word hover:bg-deep-rose transition duration-300 shadow-lg hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-chapter-word focus:ring-opacity-50">
+                    Next
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('romanticMusic');
+        const openerView = document.getElementById('openerView');
+        const messageView = document.getElementById('messageView');
+        const card = document.getElementById('surpriseCard');
+        const lyricElement = document.getElementById('currentLyric');
+        const nextButtonContainer = document.getElementById('nextButtonContainer');
+        const nextChapterButton = document.getElementById('nextChapterButton');
+        const body = document.body;
+        const lyricsDisplay = document.getElementById('lyricsDisplay');
+
+        const transitionMessages = [
+            "At first it was like.....",
+            "And then I knew.....",
+            "When we had our first video call I was like.....",
+            "Aur phir......",
+            "And when we come close.....",
+            "And You Know What!!..."
+        ];
+
+        const surprisePlaylist = [
+            {
+                audioSrc: "song1.mp3",
+                lyrics: [
+                    { time: 0.0, text: "Ek ladki ko dekha to aisa laga" },
+                    { time: 8.3, text: "Jaise khilta gulaab, jaise shayar ka khwaab" },
+                    { time: 14.6, text: "Jaise ujali kiran, jaise ban mein hiran" },
+                    { time: 20.05, text: "Jaise chandni raat, jaise narmi ki baat" },
+                    { time: 26.10, text: "Jaise mandir mein ho ek jalta diya" },
+                    { time: 36.45, text: "Ho, ek ladki ko dekha to aisa laga" },
+                ]
+            },
+            {
+                audioSrc: "song2.mp3",
+                lyrics: [
+                    { time: 0.6, text: "And there was something about you" },
+                    { time: 3.5, text: "that now I can't remember" },
+                    { time: 5.9, text: "It's the same damn thing" },
+                    { time: 8.0, text: "that made my heart surrender" },
+                    { time: 10.77, text: "And I'll miss you on a train" },
+                    { time: 13.6, text: "I'll miss you in the mornin'" },
+                    { time: 15.8, text: "I never know what to think about" },
+                    { time: 19.5, text: "I think about you (Don't let go)" },
+                    { time: 25.32, text: "About you (Don't let go)" },
+                ]
+            },
+            {
+                audioSrc: "song3.mp3",
+                lyrics: [
+                    { time: 1.0, text: "Unse Nazar Kya Milin" },
+                    { time: 5.5, text: "Roshan Fizaein Ho Gayee" },
+                    { time: 11.2, text: "Aaj Jana Pyaar Ki Jaadugari" },
+                    { time: 15.8, text: "Jaadugari Kya Cheez Hai.." },
+                ]
+            },
+            {
+                audioSrc: "song4.mp3",
+                lyrics: [
+                    { time: 0.0, text: "Ho..Sheesh-Mehal Na Mujhko Suhaaye" },
+                    { time: 6.29, text: "Tujh Sang Sookhi Roti Bhaaye" },
+                    { time: 11.55, text: "Man Mast Magan" },
+                    { time: 12.90, text: "Man Mast Magan" },
+                    { time: 14.4, text: "Bas Tera Naam Dohraaye" },
+                    { time: 17.20, text: "Man Mast Magan" },
+                    { time: 18.5, text: "Man Mast Magan" },
+                    { time: 20.1, text: "Bas Tera Naam Dohraaye" },
+                ]
+            },
+            {
+                audioSrc: "song5.mp3",
+                lyrics: [
+                    { time: 0.1, text: "O cheyechi jotobari," },
+                    { time: 5.3, text: "Hoyeche charachari" },
+                    { time: 9.25, text: "Morechi totobari" },
+                    { time: 12.7, text: "Eseche ek bedona din" },
+                    { time: 17.4, text: "Kothin.." },
+                    { time: 20.0, text: "Tomake chara ekdin" },
+                ]
+            },
+            {
+                audioSrc: "song6.mp3",
+                lyrics: [
+                    { time: 0.95, text: "Tum ho toh sab achha hai" },
+                    { time: 4.7, text: "Tum ho to waqt thama hai" },
+                    { time: 9.1, text: "Tum ho to ye lamha hai" },
+                    { time: 13.5, text: "Tum ho to iss mein sada hai" },
+                ]
+            }
+        ];
+
+        let currentSongIndex = 0;
+        let currentLyricIndex = 0;
+        let isPlaying = false;
+
+        // Heart animation
+        function getRandomArbitrary(min, max) { return Math.random() * (max - min) + min; }
+
+        function createRandomHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            const colors = ['bg-rose-blush', 'bg-romantic-pink', 'bg-lavender-mist'];
+            heart.classList.add(colors[Math.floor(Math.random() * colors.length)]);
+            heart.style.left = `${getRandomArbitrary(-10, 110)}vw`;
+            heart.style.top = `${getRandomArbitrary(0, 100)}vh`;
+            const size = getRandomArbitrary(15, 35);
+            heart.style.width = `${size}px`;
+            heart.style.height = `${size}px`;
+            const duration = getRandomArbitrary(8, 18);
+            heart.style.animationDuration = `${duration}s`;
+            heart.style.animationDelay = `${getRandomArbitrary(0, 5)}s`;
+            body.appendChild(heart);
+            setTimeout(() => heart.remove(), duration * 1000 + 5000);
+        }
+
+        function animateHeartBackground(count = 40) {
+            for (let i = 0; i < count; i++) setTimeout(createRandomHeart, i * 50);
+            setInterval(createRandomHeart, 500);
+        }
+        window.onload = animateHeartBackground;
+
+        // Song + lyric sync fix
+        function resetSong() {
+            audio.pause();
+            audio.currentTime = 0;
+            currentLyricIndex = 0;
+            isPlaying = false;
+            nextButtonContainer.classList.add('hidden');
+        }
+
+        let isTransitioningText = false;
+
+        function fadeInLyric(newText) {
+            if (isTransitioningText) return;
+            isTransitioningText = true;
+
+            // Fade out first
+            lyricElement.style.transition = "opacity 0.4s ease";
+            lyricElement.style.opacity = "0";
+
+            setTimeout(() => {
+                // Change text only after fade-out completes
+                lyricElement.textContent = newText;
+
+                // Fade back in
+                lyricElement.style.opacity = "1";
+                lyricElement.style.transform = "translateY(5px)";
+                setTimeout(() => {
+                    lyricElement.style.transform = "translateY(0)";
+                }, 50);
+
+                // Unlock transition once fade-in done
+                setTimeout(() => {
+                    isTransitioningText = false;
+                }, 400);
+            }, 400);
+        }
+
+
+        function updateLyrics(currentTime) {
+            const song = surprisePlaylist[currentSongIndex];
+            const lyrics = song.lyrics;
+            if (currentLyricIndex < lyrics.length - 1 && currentTime >= lyrics[currentLyricIndex + 1].time) {
+                currentLyricIndex++;
+                fadeInLyric(lyrics[currentLyricIndex].text);
+            }
+        }
+
+        function startLyricSync() {
+            audio.addEventListener('timeupdate', () => {
+                if (isPlaying) updateLyrics(audio.currentTime);
+            });
+            audio.addEventListener('ended', showNextButton);
+            fadeInLyric(surprisePlaylist[currentSongIndex].lyrics[0].text);
+        }
+
+        async function playMusicAndStartLyrics() {
+            const song = surprisePlaylist[currentSongIndex];
+            audio.src = song.audioSrc;
+            try {
+                await audio.play();
+                isPlaying = true;
+                startLyricSync();
+            } catch (e) {
+                console.warn("Playback failed:", e);
+            }
+        }
+
+        function showTransitionMessageAndPlay() {
+            // Step 1: Fade out the last lyric first
+            lyricElement.style.transition = "opacity 0.4s ease";
+            lyricElement.style.opacity = "0";
+
+            setTimeout(() => {
+                // Step 2: Switch to transition message style (after old lyric gone)
+                lyricElement.classList.remove('text-white', 'text-xl', 'sm:text-3xl', 'italic');
+                lyricElement.classList.add('text-4xl', 'font-extrabold', 'text-chapter-word');
+
+                // Step 3: Set transition message and fade it in
+                lyricElement.textContent = transitionMessages[currentSongIndex];
+                lyricElement.style.opacity = "1";
+
+                // Step 4: After message shows for a bit, fade it out and start next song
+                setTimeout(() => {
+                    lyricElement.style.opacity = "0";
+                    setTimeout(() => {
+                        // Restore lyric text style (only after fully faded out)
+                        lyricElement.classList.remove('text-4xl', 'font-extrabold', 'text-chapter-word');
+                        lyricElement.classList.add('text-white', 'text-xl', 'sm:text-3xl', 'italic');
+
+                        lyricElement.style.opacity = "1";
+                        startSong();
+                    }, 400);
+                }, 2500);
+            }, 400);
+        }
+
+
+        function startSong() {
+            resetSong();
+            card.classList.remove('p-6', 'sm:p-10');
+            card.classList.add('p-0');
+            lyricsDisplay.classList.remove('shrink-lyrics');
+            lyricsDisplay.classList.add('expand-lyrics');
+            playMusicAndStartLyrics();
+        }
+
+        function showNextButton() {
+            lyricsDisplay.classList.remove('expand-lyrics');
+            lyricsDisplay.classList.add('shrink-lyrics');
+
+            // Smoothly delay padding and button reveal
+            setTimeout(() => {
+                card.classList.remove('p-0');
+                card.classList.add('p-6', 'sm:p-10');
+                nextButtonContainer.classList.remove('hidden');
+                const isLast = currentSongIndex === surprisePlaylist.length - 1;
+
+                if (isLast) {
+                    nextChapterButton.textContent = "And here's a little message for you";
+                    // Redirect when clicked
+                    nextChapterButton.onclick = () => {
+                        window.location.href = "nextmessage.html"; // your new page
+                    };
+                } else {
+                    nextChapterButton.textContent = "Next";
+                    nextChapterButton.onclick = nextSong;
+                }
+            }, 900); // matches animation duration
+        }
+
+
+
+        function nextSong() {
+            nextButtonContainer.classList.add('hidden');
+            currentSongIndex++;
+            if (currentSongIndex < surprisePlaylist.length) showTransitionMessageAndPlay();
+            else showMessage("That was the final song and message! Hope you enjoyed it ❤️");
+        }
+
+        function handleSurpriseClick() {
+            openerView.classList.add('hidden');
+            messageView.classList.remove('hidden');
+            showTransitionMessageAndPlay();
+        }
+
+        function showMessage(msg) {
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = `
+            <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+                <div class="bg-white p-6 rounded-lg shadow-xl text-center max-w-sm">
+                    <p class="text-lg font-semibold mb-4">${msg}</p>
+                    <button onclick="this.parentElement.parentElement.remove()" class="bg-deep-rose text-white py-2 px-4 rounded-full hover:bg-rose-700 transition">Close</button>
+                </div>
+            </div>`;
+            document.body.appendChild(tempDiv);
+        }
+    </script>
+</body>
+</html>

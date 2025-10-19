@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Message of Support - Typing Pace</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+    /* Import a readable handwritten font */
+    @import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+
+    body {
+        background-color: black;
+        color: white;
+        font-family: 'Patrick Hand', cursive;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        text-align: left;
+    }
+
+    .post-content {
+        max-width: 500px;
+        font-size: 1.2rem; /* slightly larger for readability */
+        line-height: 1.5;
+    }
+
+    .line {
+        display: block;
+        margin-bottom: 0.5em; /* spacing between lines */
+    }
+
+    .text {
+        display: inline-block;
+        border-right: 2px solid white;
+        white-space: nowrap;
+        overflow: hidden;
+        animation: blinkCursor 0.7s step-end infinite;
+    }
+
+    @keyframes blinkCursor {
+        0%, 100% { border-color: white; }
+        50% { border-color: transparent; }
+    }
+</style>
+</head>
+<body>
+    <div class="post-content" id="post-content"></div>
+
+<script>
+const lines = [
+    "Find me when your family hurts you. Find me when",
+    "your friends let you down. Find me when the world",
+    "feels too heavy to carry alone. Find me when your heart",
+    "feels like it's breaking. When you're tired of being strong.",
+    "When silence gets loud and no one seems to hear you.",
+    "Find me. I'll always be here no matter what. I won't",
+    "promise to fix everything. But I promise you won't face it",
+    "alone. I'll sit with you in the dark, I'll remind you of",
+    "your light. And I'll try my best to bring back your",
+    "smile, piece by piece. You're never a burden to me.",
+    "Okay?"
+];
+
+const container = document.getElementById('post-content');
+let lineIndex = 0;
+let charIndex = 0;
+let currentLineEl, currentTextEl;
+
+function typeLine() {
+    if (lineIndex >= lines.length) return;
+
+    if (!currentLineEl) {
+        currentLineEl = document.createElement('span');
+        currentLineEl.className = 'line';
+
+        currentTextEl = document.createElement('span');
+        currentTextEl.className = 'text';
+
+        currentLineEl.appendChild(currentTextEl);
+        container.appendChild(currentLineEl);
+    }
+
+    const currentLine = lines[lineIndex];
+
+    if (charIndex < currentLine.length) {
+        currentTextEl.textContent += currentLine.charAt(charIndex);
+        charIndex++;
+        setTimeout(typeLine, 50); // typing speed
+    } else {
+        // remove cursor from completed line
+        currentTextEl.style.borderRight = 'none';
+
+        // prepare next line
+        lineIndex++;
+        charIndex = 0;
+        currentLineEl = null;
+        currentTextEl = null;
+        setTimeout(typeLine, 400); // pause before next line
+    }
+}
+
+typeLine();
+</script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sequential Animated Message</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #ffc0cb, #fbc2eb, #a6c0fe, #f7797d);
+    background-size: 400% 400%;
+    animation: gradient 20s ease infinite;
+    font-family: 'Dancing Script', cursive;
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+@keyframes gradient {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.animated-element{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+}
+
+/* TEXT STYLES */
+.animated-text{
+    font-weight:700;
+    text-shadow:0 4px 10px rgba(0,0,0,0.5);
+    padding:1rem;
+    border-radius:1.5rem;
+    opacity:0;
+}
+.large-text-style{ font-size:3.5rem; }
+.small-text-style{ font-size:2.5rem; }
+@media(min-width:640px){ .large-text-style{ font-size:6rem; } .small-text-style{ font-size:4rem; } }
+@media(min-width:1024px){ .large-text-style{ font-size:8rem; } .small-text-style{ font-size:5rem; } }
+
+/* Animation Keyframes */
+@keyframes fadeInOut{ 
+    0%{opacity:0; transform:translate(-50%,-50%) translateY(30px) scale(0.95);} 
+    12.5%{opacity:1; transform:translate(-50%,-50%) translateY(0) scale(1);} 
+    25%{opacity:1;} 
+    33.33%{opacity:0;} 
+    100%{opacity:0;} 
+}
+@keyframes middleSequence{ 
+    0%,33.33%{opacity:0;} 
+    45.83%,58.33%{opacity:1;} 
+    66.66%,100%{opacity:0;} 
+}
+@keyframes finalSequence{
+    0%,66.66%{opacity:0;} 
+    79.16%,91.66%{opacity:1;} 
+    100%{opacity:0;} 
+}
+@keyframes finalButtonPop{ 
+    0%{opacity:0; transform:translate(-50%,-50%) scale(0.5);} 
+    40%{opacity:1; transform:translate(-50%,-50%) scale(1.2);} 
+    100%{opacity:1; transform:translate(-50%,-50%) scale(1);} 
+}
+
+/* Redirect button */
+.cute-button{
+    z-index:50;
+    text-decoration:none;
+    color:#d83b74;
+    background:white;
+    padding:1rem 2rem;
+    border-radius:50px;
+    font-size:1.5rem;
+    font-weight:700;
+    letter-spacing:0.05em;
+    box-shadow:0 8px 15px rgba(0,0,0,0.3);
+    transition:all 0.3s ease;
+    opacity:0;
+    transform:translate(-50%,-50%) scale(0.8);
+}
+.cute-button:hover{ transform:translate(-50%,-50%) scale(1.1); box-shadow:0 15px 20px rgba(255,105,180,0.4); }
+
+/* Music button - starts centered */
+#music-button{
+    position: fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    z-index:100;
+    background:rgba(255,255,255,0.8); 
+    border:2px solid white;
+    color:#d83b74;
+    padding:20px; 
+    border-radius:50%;
+    cursor:pointer; 
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+    font-weight:bold; 
+    font-size: 1.5rem;
+    display:flex; 
+    justify-content:center; 
+    align-items:center; 
+    transition: all 1s ease-in-out;
+}
+
+/* After click — move to corner */
+#music-button.moved{
+    top:auto;
+    left:auto;
+    bottom:20px;
+    right:20px;
+    transform:none;
+}
+
+/* Hearts */
+#floating-hearts{ position:fixed; width:100%; height:100%; top:0; left:0; pointer-events:none; z-index:0; }
+.heart{
+    position:absolute;
+    background: white; 
+    transform: rotate(45deg); 
+}
+.heart:before,
+.heart:after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: white; 
+    border-radius: 50%;
+}
+.heart:before { top: -50%; left: 0; }
+.heart:after { left: -50%; top: 0; }
+
+@keyframes randomFloat{
+    0%{transform: rotate(45deg) translate(0,0) scale(1);}
+    50%{transform: rotate(45deg) translate(var(--x-move),var(--y-move)) scale(1.1);}
+    100%{transform: rotate(45deg) translate(0,0) scale(1);}
+}
+</style>
+</head>
+<body>
+
+<div id="floating-hearts"></div>
+
+<audio id="background-music" loop src="pehla-pyaar-pendujattcomse_HSEqvWXr.mp3"></audio>
+
+<!-- TEXT SEQUENCES -->
+<h1 class="animated-text sequence-1 large-text-style animated-element">Heyy Hermione</h1>
+<h1 class="animated-text sequence-2 small-text-style animated-element">It's 21st October <br> and</h1>
+<h1 class="animated-text sequence-3 small-text-style animated-element">It's been 1 year of knowing you</h1>
+
+<a id="redirect-button" href="Photos.html" class="cute-button animated-element sequence-4" title="Click for a surprise!">Click for a Surprise! ❤️</a>
+
+<!-- Music Button -->
+<button id="music-button" title="Play Music">♪</button>
+
+<script>
+$(document).ready(function(){
+    const music = $("#background-music")[0];
+    const $musicBtn = $("#music-button");
+    let started = false;
+
+    $musicBtn.on("click", function(){
+        if(!started){
+            started = true;
+            $musicBtn.addClass("moved");
+            $musicBtn.text("⏸");
+            music.volume = 0.4;
+            music.play().catch(e=>console.error("Autoplay blocked:", e));
+
+            // Start the sequence after button animation completes
+            setTimeout(()=>{
+                $(".sequence-1").css("animation","fadeInOut 12s ease-in-out forwards");
+                $(".sequence-2").css("animation","middleSequence 12s ease-in-out forwards");
+                $(".sequence-3").css("animation","finalSequence 12s ease-out forwards");
+                $(".sequence-4").css("animation","finalButtonPop 1s ease forwards 12.5s");
+            }, 1000);
+        } else {
+            // Toggle play/pause
+            if(music.paused){
+                music.play();
+                $musicBtn.text("⏸");
+            } else {
+                music.pause();
+                $musicBtn.text("♪");
+            }
+        }
+    });
+
+    // Hearts floating background
+    const container = $("#floating-hearts");
+    for(let i=0;i<40;i++){
+        const heart = $("<div class='heart'></div>");
+        const size = Math.random()*20+15;
+        const opacity = Math.random()*0.3+0.2;
+        const xMove = (Math.random()*100-50)+"px";
+        const yMove = (Math.random()*30+10)*-1+"px";
+        const duration = (Math.random()*5+4)+"s";
+        const delay = (Math.random()*-5)+"s";
+        heart.css({
+            left: Math.random()*100+"vw",
+            top: Math.random()*100+"vh",
+            width: size+"px",
+            height: size+"px",
+            opacity: opacity,
+            '--x-move': xMove,
+            '--y-move': yMove,
+            animation: `randomFloat ${duration} ease-in-out infinite alternate ${delay}`,
+        });
+        container.append(heart);
+    }
+});
+</script>
+
+</body>
+</html>
